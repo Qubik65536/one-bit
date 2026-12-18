@@ -1,6 +1,8 @@
 # How One Bit works
 
-One Bit puts a small memory circuit in front of you and lets you run it by hand. Everything you see is driven by a gate-level simulation, so the sparks, wires and lamps show what the circuit is actually doing.
+One Bit is a plan to build a small computer out of logic gates, one stage at a time, in the space around you. This page explains the first stage, which is built: a memory circuit that stores one bit. The [roadmap](#roadmap) at the end covers the stages after it.
+
+You run the circuit by hand. Everything you see is driven by a gate-level simulation, so the sparks, wires and lamps show what the circuit is actually doing.
 
 ## The circuit
 
@@ -43,10 +45,14 @@ The whole scene is built from shapes generated in code. There are no imported mo
 
 Every value is shown by brightness, thickness, lever position or a 0 or 1 in text, so none of it depends on colour alone.
 
-## Possible next steps
+## Roadmap
 
-None of these exist yet:
+Each stage builds on the one before and adds one idea you can see working. Only the first stage exists today.
 
-- an edge-triggered D flip-flop built from two latches
-- a register that stores several bits
-- placing the board on a real table, or grabbing and moving it
+1. **One bit** (built). The gated D latch described above: a loop of gates that remembers a bit.
+2. **A clock.** Two latches make an edge-triggered D flip-flop, which changes only at the moment a clock ticks. You control the clock and can step it one tick at a time, so you can see why computers need one.
+3. **A word.** Several flip-flops side by side make a register that stores a number. A single clock tick loads every bit at once.
+4. **Arithmetic.** An adder built from gates, with the carry rippling from one bit to the next. A register whose output goes back through the adder becomes a counter.
+5. **A tiny computer.** A program counter, a few instructions, a little memory and the parts above, connected into a machine that runs a short program. The boards stand around you at room scale: from a distance you see blocks and buses, and stepping up to any block opens it down to its gates.
+
+The idea behind the whole roadmap is to use space for levels of detail. In a textbook, every level of abstraction is another diagram. Here, you'd move between levels by walking closer.

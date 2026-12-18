@@ -13,7 +13,7 @@ Keep the project self-contained. Pad Zero has its own workflow. Commit meaningfu
 The organizer's [guidance](docs/hackathon.md) is the standard for describing progress. Apply it to the README, repository description, headlines, screenshots, captions, demo and submission.
 
 - Keep the title “One Bit”. Lead with the smallest accurate description of what someone can do today. Until the first build, state the goal and documentation-only status plainly.
-- Advertise only implemented, verified behavior. Keep future ideas under "Possible next steps" in docs/how-it-works.md. A goal can explain the learning objective without promising features.
+- Describe implemented, verified behavior as working, and nothing else. The project has a broader vision: a small computer built from gates, stage by stage. State it freely in the Goal, in "Where it's going" and in the [roadmap](docs/how-it-works.md#roadmap), always labelled as planned and kept separate from what is built.
 - Once runnable, add tested setup and launch steps, a short thing to try with the expected result, a real capture when available and relevant limitations. Identify the environment tested. Never imply headset testing from emulator evidence.
 - Review the README with every meaningful change. Update affected claims in the same commit, check links and compare the headline and examples against the working build. Remove stale claims promptly.
 
@@ -24,8 +24,9 @@ Write for a curious visitor first and someone reproducing the demo second. Use p
 | Order | Section | What belongs here |
 | --- | --- | --- |
 | 1 | One Bit | One short question or sentence about the experiment. Keep the title free of promises. |
-| 2 | Goal | One learning objective. Preserve this heading. |
+| 2 | Goal | The learning objective of the whole project, including where it is heading. Preserve this heading. |
 | 3 | Current status | What runs today, where it was tested and the most important limitation. Once available, add one real capture with descriptive alt text and a caption naming the environment. |
+| 3a | Where it's going | The stages of the roadmap in one short list, with the built ones marked. |
 | 4 | Try it | Once runnable, link the tested APK if available. Give numbered install, launch and interaction steps with one visible expected result. Spell out a term before using its abbreviation. |
 | 5 | Build and test | Once code exists, list tested prerequisites and versions. Use fenced shell blocks for commands run from a clean checkout. Identify the build output and explain how to verify it. |
 | 6 | Hackathon | Link the event, state the intended or confirmed track accurately and explain the spatial idea in one sentence. Link the actual demo and development evidence when available. |

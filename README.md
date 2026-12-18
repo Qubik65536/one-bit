@@ -1,14 +1,14 @@
 # One Bit
 
-**How can five logic gates remember one bit?**
+**Can you build a computer out of logic gates, one bit at a time, in the space around you?**
 
 ## Goal
 
-One Bit aims to let you see how a circuit stores one bit by flipping its inputs and watching the signals travel through the gates.
+One Bit aims to show how a computer works by building one up from logic gates, stage by stage, in a space you can walk around and look into. Each stage adds one idea you can see and try for yourself: storing a bit, keeping time, adding numbers and, eventually, running a program.
 
 ## Current status
 
-One Bit is a PICO spatial app. A circuit board floats in front of you, carrying a gated D latch built from five NAND gates.
+The first stage is built: how five logic gates remember one bit. It is a PICO spatial app in which a circuit board floats in front of you, carrying a gated D latch built from five NAND gates.
 
 - **Inputs:** two toggle switches, D (data) and E (enable). Pinch a switch or its label to flip it.
 - **Wires:** each wire brightens and thickens at 1, and a spark runs along it whenever its level changes.
@@ -20,6 +20,18 @@ It has been tested only in the official PICO Emulator 6.3.0, not on a headset. S
 ![A dark circuit board with five white NAND gates on posts, glowing cyan wires, two steel toggle switches at the left set to 0 and a lit yellow lamp at Q, above a timing diagram and a guide showing the rule](docs/media/held.jpg)
 
 *PICO Emulator 6.3.0: E and D are back at 0, but Q is still 1. The loop of the two right-hand gates holds the bit. A [46-second silent clip](docs/media/demo-emulator.mp4) shows the whole sequence in slow motion, and there are also captures of [sparks in the loop](docs/media/spark.jpg) and the [board from the side](docs/media/side.jpg).*
+
+## Where it's going
+
+The latch is the first building block. The next stages are planned, not built:
+
+1. **One bit** (built): a latch that remembers a bit.
+2. **A clock**: a flip-flop that changes only on a clock tick you control.
+3. **A word**: a register of several bits side by side.
+4. **Arithmetic**: an adder, and a counter that feeds its own output back in.
+5. **A tiny computer**: a few boards working together to run a short program, laid out around you so that you can step up to any block and open it down to its gates.
+
+The [roadmap](docs/how-it-works.md#roadmap) has more detail.
 
 ## Try it
 
@@ -82,7 +94,7 @@ The circuit is in [Latch.kt](app/src/main/java/top/qubik65536/onebit/logic/Latch
 
 One Bit is my second project for [Build with AI — PICO Space Program](https://pico-space-program.devpost.com/), a competition for spatial apps that run on PICO headsets or the official emulator. I'm targeting the Android track with Kotlin and the PICO Spatial SDK.
 
-The spatial idea is to lay a real latch out in front of you with its feedback loop standing out in depth, so you can watch a bit get stored one gate delay at a time. More detail: [How One Bit works](docs/how-it-works.md), [What has been tested](docs/testing.md) and [Hackathon notes](docs/hackathon.md).
+The spatial idea is to lay real circuits out around you, so that you can watch signals move one gate delay at a time. Distance stands in for levels of detail: from far away you see blocks, and close up you see the gates. The first stage shows a latch with its feedback loop standing out in depth. More detail: [How One Bit works](docs/how-it-works.md), [What has been tested](docs/testing.md) and [Hackathon notes](docs/hackathon.md).
 
 ## License
 

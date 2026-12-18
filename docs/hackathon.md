@@ -14,7 +14,9 @@ The organizers have said that an entry doesn't need to be finished: "a started p
 
 My main entry is Pad Zero, which puts a miniature rocket test site on a real table. You can walk into it at full scale, break things on purpose and watch the safety systems respond. Both projects try to make invisible engineering visible.
 
-They work differently, though. Pad Zero rewards long experimentation with a complex simulation. One Bit is meant to deliver one clear discovery in a few pinches: a loop of gates can remember a bit.
+They work differently, though. Pad Zero rewards long experimentation with a complex simulation. One Bit builds up in stages, and each stage gives one clear discovery in a few pinches. The first one is that a loop of gates can remember a bit. The longer aim is a small computer you can walk around, built from the same gates ([roadmap](how-it-works.md#roadmap)).
+
+For this competition I'm submitting the stages that are working by the deadline. Today that is the first stage. The description will keep built stages clearly separate from planned ones.
 
 ## Judging
 
