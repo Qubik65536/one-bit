@@ -15,7 +15,7 @@ One Bit is a PICO spatial app. A circuit board floats in front of you, carrying 
 - **Output:** a lamp lights for Q and another for Q̄ (the opposite of Q).
 - **Below the board:** a timing diagram plots D, E and Q one gate delay at a time, and a guide sets two small tasks. When you have done both, it can show the rule.
 
-It has been tested only in the official PICO Emulator 6.3.0, not on a headset. Synthetic gaze-and-pinch taps flipped the switches. When the target changed, though, a tap sometimes reached the switch aimed at by the previous tap, so pinching with a real hand is still unchecked. The details are in [docs/evidence.md](docs/evidence.md).
+It has been tested only in the official PICO Emulator 6.3.0, not on a headset. Synthetic gaze-and-pinch taps flipped the switches. When the target changed, though, a tap sometimes reached the switch aimed at by the previous tap, so pinching with a real hand is still unchecked. Full results are in [What has been tested](docs/testing.md).
 
 ![A dark circuit board with five white NAND gates on posts, glowing cyan wires, two steel toggle switches at the left set to 0 and a lit yellow lamp at Q, above a timing diagram and a guide showing the rule](docs/media/held.jpg)
 
@@ -82,7 +82,7 @@ The circuit is in [Latch.kt](app/src/main/java/top/qubik65536/onebit/logic/Latch
 
 One Bit is my second project for [Build with AI — PICO Space Program](https://pico-space-program.devpost.com/), a competition for spatial apps that run on PICO headsets or the official emulator. I'm targeting the Android track with Kotlin and the PICO Spatial SDK.
 
-The spatial idea is to lay a real latch out in front of you with its feedback loop standing out in depth, so you can watch a bit get stored one gate delay at a time. The design and the test record are in [docs/brief.md](docs/brief.md) and [docs/evidence.md](docs/evidence.md).
+The spatial idea is to lay a real latch out in front of you with its feedback loop standing out in depth, so you can watch a bit get stored one gate delay at a time. More detail: [How One Bit works](docs/how-it-works.md), [What has been tested](docs/testing.md) and [Hackathon notes](docs/hackathon.md).
 
 ## License
 

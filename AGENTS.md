@@ -1,6 +1,6 @@
 # One Bit
 
-Read the [project goal](README.md#goal) and the [brief](docs/brief.md) at the start of each session. Record verified results and limitations in [docs/evidence.md](docs/evidence.md).
+Read the [README](README.md), [How One Bit works](docs/how-it-works.md) and [Hackathon notes](docs/hackathon.md) at the start of each session. Record verified results and limitations in [What has been tested](docs/testing.md). Docs are written for people: plain first person from the author, no instructions to agents.
 
 ## Work independently
 
@@ -10,10 +10,10 @@ Keep the project self-contained. Pad Zero has its own workflow. Commit meaningfu
 
 ## Keep the README ready to share
 
-The organizer's [guidance](docs/brief.md#competition-context) is the standard for describing progress. Apply it to the README, repository description, headlines, screenshots, captions, demo and submission.
+The organizer's [guidance](docs/hackathon.md) is the standard for describing progress. Apply it to the README, repository description, headlines, screenshots, captions, demo and submission.
 
 - Keep the title “One Bit”. Lead with the smallest accurate description of what someone can do today. Until the first build, state the goal and documentation-only status plainly.
-- Advertise only implemented, verified behavior. Keep future ideas in the brief. A goal can explain the learning objective without promising features.
+- Advertise only implemented, verified behavior. Keep future ideas under "Possible next steps" in docs/how-it-works.md. A goal can explain the learning objective without promising features.
 - Once runnable, add tested setup and launch steps, a short thing to try with the expected result, a real capture when available and relevant limitations. Identify the environment tested. Never imply headset testing from emulator evidence.
 - Review the README with every meaningful change. Update affected claims in the same commit, check links and compare the headline and examples against the working build. Remove stale claims promptly.
 
@@ -24,7 +24,7 @@ Write for a curious visitor first and someone reproducing the demo second. Use p
 | Order | Section | What belongs here |
 | --- | --- | --- |
 | 1 | One Bit | One short question or sentence about the experiment. Keep the title free of promises. |
-| 2 | Goal | One learning objective. Preserve this heading because the brief links to it. |
+| 2 | Goal | One learning objective. Preserve this heading. |
 | 3 | Current status | What runs today, where it was tested and the most important limitation. Once available, add one real capture with descriptive alt text and a caption naming the environment. |
 | 4 | Try it | Once runnable, link the tested APK if available. Give numbered install, launch and interaction steps with one visible expected result. Spell out a term before using its abbreviation. |
 | 5 | Build and test | Once code exists, list tested prerequisites and versions. Use fenced shell blocks for commands run from a clean checkout. Identify the build output and explain how to verify it. |
@@ -35,10 +35,10 @@ Before committing, preview the rendered Markdown. Follow local links, check imag
 
 ### Evidence for the competition
 
-Read the [competition context](docs/brief.md#competition-context) before preparing captures or submission copy. As work lands, record the tested revision, environment, outcome, remaining limitations and paths to captures in docs/evidence.md. For meaningful AI-assisted work, record the actual tool and model when known, the task, what changed and how it was checked. Keep any private prompt history outside the repository.
+Read the [competition context](docs/hackathon.md) before preparing captures or submission copy. As work lands, record the tested revision, environment, outcome, remaining limitations and paths to captures in docs/testing.md. For meaningful AI-assisted work, record the actual tool and model when known, the task, what changed and how it was checked. Keep any private prompt history outside the repository.
 
 ## Second project priorities
 
 Pad Zero is the primary project. Keep the repositories, builds and schedules independent. Leave Pad Zero’s files and running emulator sessions alone. Give One Bit its own application ID. If the emulator is busy, continue with local builds and tests and record what still needs a device check.
 
-Use the [Pad Zero background](docs/brief.md#pad-zero-background) for context. Its designer approval process and alternating design and build sessions apply only there. For One Bit, choose the design, implement it, verify it and update the docs in the same session whenever practical. Follow the exceptions under [Work independently](#work-independently).
+Read [How One Bit relates to Pad Zero](docs/hackathon.md#how-one-bit-relates-to-pad-zero) for context. If the sibling checkout `../pad-zero/` exists, treat it as an optional read-only reference; One Bit must build from a clean checkout without it. The author values technical accuracy, deliberate visual design, clear typography, meaningful interactions and honest documentation. Its designer approval process and alternating design and build sessions apply only there. For One Bit, choose the design, implement it, verify it and update the docs in the same session whenever practical. Follow the exceptions under [Work independently](#work-independently).
