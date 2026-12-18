@@ -40,17 +40,19 @@ Milestones 1 and 2 of the [delivery plan](#delivery-plan) are done, and most of 
 
 | Check | Revision | Environment | Outcome |
 | --- | --- | --- | --- |
-| Unit tests: `./gradlew testDebugUnitTest` | this commit | macOS, Temurin 21.0.12, Gradle 8.13 | 4 of 4 pass: all four input pairs, the demo sequence, when the rule unlocks, Start over |
-| Debug build: `./gradlew assembleDebug` | this commit | same | `app/build/outputs/apk/debug/app-debug.apk` |
-| Demo sequence in the scene | this commit | PICO Emulator 6.3.0 (API 36, Apple Silicon), PICO CLI 1.0.0, bedroom room | Started with both off and dark. Left on: lit. Both on: dark. Right only: lit. Both off: dark. The card filled each row correctly, and Show the rule appeared after the fourth position and worked |
-| Start over and relaunch | this commit | same | Start over reset everything. After stopping and relaunching the app it began with both switches off and nothing seen, and the right switch then lit the bulb |
-| Clean checkout | this commit | fresh `git clone` into a temporary folder, same tools | `./gradlew testDebugUnitTest assembleDebug` succeeded |
+| Unit tests: `./gradlew testDebugUnitTest` | 6db3a03 | macOS, Temurin 21.0.12, Gradle 8.13 | 4 of 4 pass: all four input pairs, the demo sequence, when the rule unlocks, Start over |
+| Debug build: `./gradlew assembleDebug` | 6db3a03 | same | `app/build/outputs/apk/debug/app-debug.apk` |
+| Demo sequence in the scene | 6db3a03 | PICO Emulator 6.3.0 (API 36, Apple Silicon), PICO CLI 1.0.0, bedroom room | Started with both off and dark. Left on: lit. Both on: dark. Right only: lit. Both off: dark. The card filled each row correctly, and Show the rule appeared after the fourth position and worked |
+| Start over and relaunch | 6db3a03 | same | Start over reset everything. After stopping and relaunching the app it began with both switches off and nothing seen, and the right switch then lit the bulb |
+| Clean checkout | 6db3a03 | fresh `git clone` into a temporary folder, same tools | `./gradlew testDebugUnitTest assembleDebug` succeeded |
 
 Captures, all from `pico-cli capture screenshot --spatial --size 1920x1080`:
 
 - [docs/media/2026-12-17-left-on.jpg](docs/media/2026-12-17-left-on.jpg): left on, light on
 - [docs/media/2026-12-17-both-on.jpg](docs/media/2026-12-17-both-on.jpg): both on, light off
 - [docs/media/2026-12-17-rule.jpg](docs/media/2026-12-17-rule.jpg): the rule shown after all four positions
+
+The release [v0.1.0](https://github.com/Qubik65536/one-bit/releases/tag/v0.1.0) carries the debug APK built from the clean clone of 6db3a03 (SHA-256 `ae74ebce1a6d329bec22b1aeb93d84baeafc7872cf96728e4ca6a9fb79c9bb5c`). That APK was installed in the emulator, and the left switch lit the bulb.
 
 The plain `pico-cli capture screenshot` returned a stale frame after a switch changed. Always use `--spatial`.
 
