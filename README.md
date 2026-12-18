@@ -1,24 +1,29 @@
 # One Bit
 
-**If two switches control one light, when should it turn on?**
+**How can five logic gates remember one bit?**
 
 ## Goal
 
-One Bit aims to help a beginner discover a digital logic rule by trying different switch positions and watching the light.
+One Bit aims to let you see how a circuit stores one bit by flipping its inputs and watching the signals travel through the gates.
 
 ## Current status
 
-One Bit is a small PICO spatial app. Two switches and a bulb float in front of you, with a wire from each switch to the bulb. Flip either switch and the bulb, its wires and a card listing all four switch positions update together. Once you have tried all four positions, the card can show the rule. The light is wired as exclusive OR (XOR): it is on only when exactly one switch is on.
+One Bit is a PICO spatial app. A circuit board floats in front of you, carrying a gated D latch built from five NAND gates.
 
-It has been tested only in the official PICO Emulator 6.3.0 on a Mac, not on a headset. The switches were flipped through the emulator's accessibility actions (`pico-cli interact`), not with a hand pinch. Whether pinching the switches feels comfortable in a headset is still unchecked.
+- **Inputs:** two toggle switches, D (data) and E (enable). Pinch a switch or its label to flip it.
+- **Wires:** each wire brightens and thickens at 1, and a spark runs along it whenever its level changes.
+- **Output:** a lamp lights for Q and another for Q̄ (the opposite of Q).
+- **Below the board:** a timing diagram plots D, E and Q one gate delay at a time, and a guide sets two small tasks. When you have done both, it can show the rule.
 
-![Left switch on, its wire lit cyan, the bulb glowing yellow, and the card showing the light on for left on and right off](docs/media/2026-12-17-left-on.jpg)
+It has been tested only in the official PICO Emulator 6.3.0, not on a headset. Synthetic gaze-and-pinch taps flipped the switches. When the target changed, though, a tap sometimes reached the switch aimed at by the previous tap, so pinching with a real hand is still unchecked. The details are in [docs/evidence.md](docs/evidence.md).
 
-*PICO Emulator 6.3.0: the left switch is on and the light is on. Flip the right switch too and the light goes out ([capture](docs/media/2026-12-17-both-on.jpg)).*
+![A dark circuit board with five white NAND gates on posts, glowing cyan wires, two steel toggle switches at the left set to 0 and a lit yellow lamp at Q, above a timing diagram and a guide showing the rule](docs/media/held.jpg)
+
+*PICO Emulator 6.3.0: E and D are back at 0, but Q is still 1. The loop of the two right-hand gates holds the bit. A [46-second silent clip](docs/media/demo-emulator.mp4) shows the whole sequence in slow motion, and there are also captures of [sparks in the loop](docs/media/spark.jpg) and the [board from the side](docs/media/side.jpg).*
 
 ## Try it
 
-You need the [PICO Emulator](https://developer.picoxr.com/) 6.3 (through the PICO CLI) or a PICO headset with developer mode, plus `adb`. The APK is attached to the [latest release](https://github.com/Qubik65536/one-bit/releases), or you can build it as shown below.
+You need the PICO Emulator 6.3 (through the PICO CLI) or a PICO headset with developer mode, plus `adb`. The APK is attached to the [latest release](https://github.com/Qubik65536/one-bit/releases/latest), or you can build it as shown below.
 
 1. Start the emulator and wait until `adb shell getprop sys.boot_completed` prints `1`:
 
@@ -29,18 +34,19 @@ You need the [PICO Emulator](https://developer.picoxr.com/) 6.3 (through the PIC
 2. Install and launch One Bit:
 
    ```sh
-   pico-cli app install -r app-debug.apk
+   pico-cli app install -r one-bit-debug.apk
    pico-cli app launch top.qubik65536.onebit
    ```
 
-3. Pinch the **Left switch** panel. Its lever moves up and reads ON, its wire turns cyan and the bulb lights.
-4. Before you flip the **Right switch** too, guess what the bulb will do. Then flip it: the bulb goes dark.
-5. Try the remaining positions. When the card has all four, pinch **Show the rule**.
+3. Pinch **Slow motion** in the guide so that you can follow each gate delay.
+4. Flip **E** to 1, then flip **D** to 1. Sparks run through the gates, and after two gate delays the Q lamp lights.
+5. Flip **E** to 0, then flip **D** back to 0. The Q lamp stays lit: the circuit has stored the bit.
+6. Pinch **Show the rule**.
 
 Without a hand, you can press the same controls by name from a terminal (needs OCaml):
 
 ```sh
-ocaml scripts/press.ml switch.left       # also switch.right, bench.show_rule, bench.start_over
+ocaml scripts/press.ml switch.e      # also switch.d, lab.slow, lab.show_rule, lab.start_over
 ```
 
 Plain emulator screenshots can show an old frame. Use `pico-cli capture screenshot --spatial --size 1920x1080 --out shot.png` to see the current one.
@@ -62,15 +68,21 @@ export ANDROID_HOME=~/Library/Android/sdk
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-The APK is `app/build/outputs/apk/debug/app-debug.apk`. The unit tests in [BenchTest.kt](app/src/test/java/top/qubik65536/onebit/logic/BenchTest.kt) check the light for all four switch positions, the demo sequence, when the rule unlocks and Start over. They check the logic only, not the scene.
+The APK is `app/build/outputs/apk/debug/app-debug.apk`. The tests in [LatchTest.kt](app/src/test/java/top/qubik65536/onebit/logic/LatchTest.kt) check the gate-level simulation:
 
-The rule lives in [Bench.kt](app/src/main/java/top/qubik65536/onebit/logic/Bench.kt). The scene is in [app/src/main/java/top/qubik65536/onebit/scene](app/src/main/java/top/qubik65536/onebit/scene).
+- Q follows D while E is 1 and holds while E is 0.
+- Q rises two gate delays after D.
+- Every sequence of up to six flips settles with Q̄ opposite to Q.
+
+They check the logic only, not the scene.
+
+The circuit is in [Latch.kt](app/src/main/java/top/qubik65536/onebit/logic/Latch.kt). The 3D models, all built in code, are in [scene/](app/src/main/java/top/qubik65536/onebit/scene).
 
 ## Hackathon
 
 One Bit is my second project for [Build with AI — PICO Space Program](https://pico-space-program.devpost.com/), a competition for spatial apps that run on PICO headsets or the official emulator. I'm targeting the Android track with Kotlin and the PICO Spatial SDK.
 
-The spatial idea is to put both switches and the light where you can see them all at once, joined by wires that light up, so you can work out the rule before learning its name. The development record is in [HANDOFF.md](HANDOFF.md).
+The spatial idea is to lay a real latch out in front of you with its feedback loop standing out in depth, so you can watch a bit get stored one gate delay at a time. The design and the test record are in [docs/brief.md](docs/brief.md) and [docs/evidence.md](docs/evidence.md).
 
 ## License
 

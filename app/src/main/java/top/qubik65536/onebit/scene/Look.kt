@@ -5,6 +5,7 @@ import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.ModelComponent
 import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.resource.BlendingMode
+import com.pico.spatial.core.ecs.resource.Material
 import com.pico.spatial.core.ecs.resource.MaterialCullingMode
 import com.pico.spatial.core.ecs.resource.MeshResource
 import com.pico.spatial.core.ecs.resource.UnlitMaterial
@@ -22,12 +23,20 @@ object Look {
     val dark = Color(0xFF0B2142)
     val warm = Color(0xFFFFD45A)
 
-    val bulbOff = Color4(0.20f, 0.23f, 0.29f, 1f)
-    val bulbOn = Color4(1f, 0.83f, 0.35f, 1f)
-    val halo = Color4(1f, 0.85f, 0.40f, 0.22f)
-    val socket = Color4(0.55f, 0.60f, 0.66f, 1f)
-    val wireOff = Color4(0.30f, 0.35f, 0.42f, 1f)
-    val wireOn = Color4(0.56f, 0.89f, 1f, 1f)
+    /** A wire at 0 is dark and thin; at 1 it is bright cyan and thicker, so the level reads without colour too. */
+    val low = Color4(0.24f, 0.28f, 0.35f, 1f)
+    val high = Color4(0.56f, 0.89f, 1f, 1f)
+    val gate = Color4(0.90f, 0.93f, 0.97f, 1f)
+    val bitOff = Color4(0.20f, 0.23f, 0.29f, 1f)
+    val bitOn = Color4(1f, 0.83f, 0.35f, 1f)
+    val glow = Color4(1f, 0.85f, 0.40f, 0.22f)
+    val pulse = Color4(0.92f, 0.98f, 1f, 1f)
+    val pulseHalo = Color4(0.56f, 0.89f, 1f, 0.3f)
+    val ceramic = Color4(0.86f, 0.89f, 0.93f, 1f)
+    val board = Color4(0.04f, 0.09f, 0.17f, 1f)
+    val trim = Color4(0.37f, 0.82f, 0.96f, 1f)
+    val graphite = Color4(0.13f, 0.15f, 0.18f, 1f)
+    val steel = Color4(0.78f, 0.80f, 0.84f, 1f)
 }
 
 /** Short words for placing 3D things. */
@@ -50,5 +59,5 @@ fun flat(color: Color4): UnlitMaterial =
         if (color.alpha < 1f) setDepthWrite(false)
     }
 
-fun thing(mesh: MeshResource, material: UnlitMaterial): Entity =
+fun thing(mesh: MeshResource, material: Material): Entity =
     Entity().apply { components.set(ModelComponent(mesh, material)) }

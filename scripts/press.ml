@@ -1,6 +1,6 @@
 (* Presses a control of the running One Bit app by its fixed name, as given in Panels.kt:
-     ocaml scripts/press.ml switch.left
-   Names: switch.left, switch.right, bench.show_rule, bench.start_over.
+     ocaml scripts/press.ml switch.e
+   Names: switch.d, switch.e, lab.slow, lab.show_rule, lab.start_over.
    It asks pico-cli for the app's published controls, finds the one whose resource id is the name and clicks it.
    Standard library and Unix only. *)
 
