@@ -1,4 +1,4 @@
-# One Bit handoff · 2026-12-14
+# One Bit handoff · 2026-12-17
 
 ## Goal and scope
 
@@ -20,13 +20,56 @@ Pad Zero uses Kotlin with the PICO Spatial SDK, a deterministic Rust simulation 
 
 ## Current state
 
-The repository contains documentation only. No SDK setup, build, interaction or device test has been completed here.
+Milestones 1 and 2 of the [delivery plan](#delivery-plan) are done, and most of milestone 3. The app runs in the official emulator. It has not been tested on a headset or with a real hand pinch.
+
+**What exists.** A standalone Kotlin project at the repository root, with the application ID `top.qubik65536.onebit` and PICO Spatial SDK 6.3.4. It has one module and no native code.
+
+- [Bench.kt](app/src/main/java/top/qubik65536/onebit/logic/Bench.kt) holds the rule (`exclusiveOr`) and the bench state: both switches, the positions seen so far and whether the rule is shown. The bench starts with both switches off, and that position counts as seen.
+- [scene/](app/src/main/java/top/qubik65536/onebit/scene) holds the Stage. A 3D bulb on a socket stands 1.82 m up and 1.15 m in front of the Stage origin. Two switch panels stand 0.37 m to either side, a little below eye height and turned 10° inwards. Each has a wire to the socket, cyan while its switch is on. The light tag sits under the bulb, and the card stands between the switches.
+- Every switch shows its position three ways: the lever's place (up or down), its mark (I or O) and the word ON or OFF. The light tag says "● Light on" or "○ Light off". Colour repeats these cues but never carries one alone.
+- The card lists the four positions with "?" until each is tried. Its "◀ now" marker shows the current one. After all four, **Show the rule** reveals "The light is on when exactly one switch is on. This rule is called exclusive OR, or XOR." **Start over** resets everything.
+- [scripts/press.ml](scripts/press.ml) presses a control by its fixed name through `pico-cli interact`. It has its own small JSON reader, so it needs no other repository.
+
+**Decisions made in this session.** These are reversible.
+
+- Panels control the switches, and the 3D scene shows the bulb and wires. Panel controls are accessible and can be driven by `pico-cli`, which made the emulator check reliable. A 3D lever that you pinch directly is left for later.
+- The bench is fixed in front of the Stage origin, without plane detection. That avoids a permission prompt and a placement step. The cost is that its height assumes a standing eye height of about 1.65 m, as in the emulator.
+- The licence matches Pad Zero's: Apache 2.0.
+
+### Evidence
+
+| Check | Revision | Environment | Outcome |
+| --- | --- | --- | --- |
+| Unit tests: `./gradlew testDebugUnitTest` | this commit | macOS, Temurin 21.0.12, Gradle 8.13 | 4 of 4 pass: all four input pairs, the demo sequence, when the rule unlocks, Start over |
+| Debug build: `./gradlew assembleDebug` | this commit | same | `app/build/outputs/apk/debug/app-debug.apk` |
+| Demo sequence in the scene | this commit | PICO Emulator 6.3.0 (API 36, Apple Silicon), PICO CLI 1.0.0, bedroom room | Started with both off and dark. Left on: lit. Both on: dark. Right only: lit. Both off: dark. The card filled each row correctly, and Show the rule appeared after the fourth position and worked |
+| Start over and relaunch | this commit | same | Start over reset everything. After stopping and relaunching the app it began with both switches off and nothing seen, and the right switch then lit the bulb |
+| Clean checkout | this commit | fresh `git clone` into a temporary folder, same tools | `./gradlew testDebugUnitTest assembleDebug` succeeded |
+
+Captures, all from `pico-cli capture screenshot --spatial --size 1920x1080`:
+
+- [docs/media/2026-12-17-left-on.jpg](docs/media/2026-12-17-left-on.jpg): left on, light on
+- [docs/media/2026-12-17-both-on.jpg](docs/media/2026-12-17-both-on.jpg): both on, light off
+- [docs/media/2026-12-17-rule.jpg](docs/media/2026-12-17-rule.jpg): the rule shown after all four positions
+
+The plain `pico-cli capture screenshot` returned a stale frame after a switch changed. Always use `--spatial`.
+
+### Limitations
+
+- The emulator is the only test environment. Every switch press went through accessibility actions (`ocaml scripts/press.ml`). No eye-hand or controller pinch has been tried yet.
+- The height is fixed for a standing user. A seated user will look up at the bulb. The emulator also renders at a lower resolution than a headset. The card's 18 sp text read clearly in 1920 × 1080 captures, but it has not been checked in a headset.
+- There is no sound, and no recording or demo video yet.
+- The APK is a debug build, signed with the local debug key.
+
+### AI-assisted work
+
+| Date | Tool and model | Task | What changed | How it was checked |
+| --- | --- | --- | --- | --- |
+| 2026-12-17 | Claude Code, Claude Opus 5.5 | Milestones 1 and 2, and much of 3 | Set up the Gradle project, the exclusive-OR bench and its tests, the scene, `scripts/press.ml`, the README and this handoff. Published the repository | Unit tests, the emulator sequence and the captures above, and the clean-clone build |
 
 ## Next action
 
-Build and verify the smallest playable experiment. Check the local PICO toolchain, then start with a prewired XOR gate, two switches and a light. This working assumption lets a beginner explore the rule immediately. Use Kotlin and the PICO Spatial SDK if available. Prefer OCaml for helper scripts.
-
-Test all four input combinations. The light should turn on only when exactly one switch is on. Verify the interaction in the emulator, save a real capture and update the README with reproducible steps and observed results. If blocked, document exactly what ran and continue with independent tests. Commit meaningful progress locally.
+Record a short demo in the emulator with a real eye-hand pinch: turn on Hand Tracking (Settings → Labs) or use `pico-cli emulator input tap --source eye_hand`. Fix anything that makes the switches hard to hit. Then review the muted recording for legibility (milestone 3). Save the clip under `docs/media/`, and record in the evidence table whether a pinch flips a switch.
 
 ## Delivery plan
 

@@ -9,20 +9,24 @@ import top.qubik65536.onebit.logic.Bench
 
 /** Where the bench stands, in metres from the Stage's origin at the user's feet; forward is -z. */
 object Layout {
-    const val DEPTH = -1.0f
-    const val SWITCH_ACROSS = 0.36f
-    const val SWITCH_UP = 1.15f
+    /**
+     * Far enough that the bulb, both switches and the card fit in one view at the emulator's eye height of about
+     * 1.65 m; near enough to read 18 sp text.
+     */
+    const val DEPTH = -1.15f
+    const val SWITCH_ACROSS = 0.37f
+    const val SWITCH_UP = 1.49f
     const val SWITCH_YAW = 10f
-    const val CARD_UP = 1.0f
-    const val TAG_UP = 1.29f
-    const val BULB_UP = 1.5f
+    const val CARD_UP = 1.44f
+    const val TAG_UP = 1.64f
+    const val BULB_UP = 1.82f
     const val BULB_RADIUS = 0.08f
     const val HALO_RADIUS = 0.14f
     const val SOCKET_HEIGHT = 0.05f
     const val SOCKET_RADIUS = 0.035f
 
     /** Where a wire leaves a switch panel's top edge, and where it meets the socket. */
-    const val WIRE_FROM_UP = 1.27f
+    const val WIRE_FROM_UP = SWITCH_UP + 0.12f
     const val WIRE_TO_ACROSS = 0.02f
     const val WIRE_THICKNESS = 0.006f
 
