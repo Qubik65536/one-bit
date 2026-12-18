@@ -15,13 +15,13 @@ For a single image, use card 1. For a set, use cards 1, 2 and 4.
 
 ## Short (X, Bluesky, Threads)
 
-299 characters on X, counting the link as 23.
+277 characters on X, counting the link as 23 and the emoji as 2.
 
 > My second project for the #PICOSpaceProgram just got verified 🚀
 > 
 > One Bit: build a computer from logic gates, one bit at a time, in PICO spatial space.
 > 
-> Stage one works: five NAND gates on a 3D circuit board that remember one bit.
+> Stage one works: five NAND gates that remember one bit.
 > 
 > Building it for PICO with AI. Follow along: https://github.com/Qubik65536/one-bit
 
